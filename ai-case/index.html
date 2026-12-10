@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엉뚱이 AI 사건 파일</title>
+<meta name="description" content="AI의 풀이를 아이가 직접 따져 보는 초등 2학년 덧셈 게임. 맞으면 인정하고, 틀리면 가르쳐 주세요! · 수학마법사">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="수학마법사">
+<meta property="og:title" content="엉뚱이 AI 사건 파일 | 수학마법사">
+<meta property="og:description" content="AI의 풀이, 맞을까 틀릴까? 아이가 선생님이 되어 한 줄씩 따져 보는 2학년 덧셈 체험 게임이에요.">
+<meta property="og:url" content="https://wizbymath.github.io/ai-case/">
+<meta property="og:image" content="https://wizbymath.github.io/ai-case/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAoPUlEQVR42u19e5BcV3nn7zvn3Hv73T2jt2RJM7Ik6+WHiI2wDUTCxhCHXUyqLCqmkk1Su0U2VRt2NzzCht2FCpAQIAEqu0DYrYRN7CyjDZgEDAY7M2BjYmyQrdfordHo/ZiZfnffe8853/5xb49Gst6aHvVYulVdPdL0dPc933e+x+983+8jTLOLmQmAAAaIaIM+9/enTg1mhU4tCsNgGVu7zFpeEoRBr5Kq27BZIIUUAGYTkWBmAIAQAr7vW6XUyVBrK4U8wmxHXc87IITcT+A9joM9VunhWbNWVl77nfoVsJ4BWCLi6bSeNL2EDhCRmfi7sWMHepqBf49lrCPQ7cbalUQ0x3McVzkKAGAtw1oLYzSYAa31axeCCFLK8WchBISIlkeHGn4YBsx8QgoxyOCtgvBiwvVe6prXO3TOd5Xxj9NCGVSHC14MDAwIItIADACcOLEtQ0HiLYb5HWD71nqzuSqTyXpSikhQQYAwDFFvNpmaZON3ookKT0R0ns9CGIYtgcXPkQAZLKQQrus4Cz3XXagc9ZAxFtVqxT92cNcOQeLHRPQ0l5rPEVG19Z79/f1q/fr1lqj1PW5agMu6+vr65KOPPsqthRt+4YVkYuHs9cba9zDzOxKet8hxHPhBgGazCWutiYVFAItYvjT5+sgAyEYKwiSEkIlEAp7rIgxD+L4/DKKnpRDfah46ObDovvsaLUXetGkTbdy40dxUgIuvsJxoOk8fPbDSGPM+Y8x7E4nEUqUkGvUG/CCwkSBYxBuartP35UgZou/iua5IppLQ2qDZbO6VUn5DSvn4zPm9gxNd2blu7IZXgHjHjwv++OG9D8Dy7zHzu7KZjFuv19H0/ZYpFa14oAMvC8Ays0h4nkilUqhUqwERvgMh/ufcW5Y+21KETZs2iU6wCHS9fXzsky0AHD+y5xEY+pBS8j5HKVSqVVhrNUCCqGOFfoF7gwXYCiFUNpNBqDW0Ni9IyZ+dtWDZk+e7/+txiesV1ff39ysiskRkjxzc/fbjw7t/4in3W46j7qvX67ZULhtmZiJS0034kVAhiEgxM5fKZVOv163jqPuUcr91fHj3T44c3P321v339/er2D28/rOAvr4+GftAfezg9tVCeJ+SUr6biFAuVywRgYimncAvqgtEEgBqtZplZmQzmfss8w9OHtr7bWP9P5q3ePX21tpMtVugqdz1AwMDcsOGDXpbf39m1tJbPkygP/A8L1Uqly0zIMTrSvAXDhQsWyIgn8sJ3/frDP78qb2H/2zNhg3VOHU0U4Uh0FT5+pafO7xv+4PKcb+UyaRXFoslWGtNa4d0oCdv6xIxsxFCyEIhj1q1NhiGwe/fcuvqZ85ds2kdA7R8/VNPPeUdG979eS+R/KGUcuXo6Ji21nLnCh8g4bTbN0hrLY+Ojmkh5UovkfzhseHdn3/qqae8VmwwrS1Af3+/2rBhg96745U12Wz6r9Pp9N1jY0XLzB3u5wlsA4SlvfC614BZt91YMrMlInR1FUStVnu5Uqn99tJVd21rreG0UoA4oiUissP7Bh9LeO5XlJLZarWmiUh1dv5mQdJDUNqLsa1fwOx7PweM6ypNhbvUmUxaaW0qoR/87oJbVz4Rp4vcjrhAtMnfMxHZo0M7P53LpB/XWmer1ZqZDsIHEaTXBX9kM/yRLQhKeyETMwHm6PftTxlUtVozWutsOpN+/OjQzk/H6SK3cIOOVYA4xbPDL7yQPHZwV18+l/9opVo1YRh2tK8fXwwnAzCjMvSPqA5/H8LJoLT762ic+ClIuiCVOnNO1ObYIAxDrlSrJp/Lf/TYwV19wy+8kCQi29fXJzvSBTCzJCKzeXN/YU73/Kdy2ey9o6NjnW/yJ0T81aFvo7L/m9DNk5BODhAKbJqwugE3twS5Zb+B1Nw3gzmcsgyamXV3V5cqVys/PTF69OG1azcUW2vdMRYgjvTNgcHNPfNn3vJcKpmcZsKP9oI3406kFz0Mr7BiHM8l4SA5626kFz0MN7cEDDOlCDoRqdGxMZ1KJu+dP/OW5w4Mbu4hIjNZGQJdu4b2SaKN5sDg5p5UJvus57lLSuWKFtNK+PFiSA8kHLBp4vTPP4n6kWdRWPnvkF/xO1FVgAnANrw+4BGzzueyyveD/fVq5YHelWuHWmt/3SxA5PM3mp07X+lNZbLPOo6atsIHEJl7fwwkE0gveBuEk0LqlgfBxof1S2AbXL/4hEiVyhXtOGpJKpN9ducrr/QSbTTXGhPQ1e/8/y6IPmEPbN5cSHSnfpJMJFeVyhUtxPTx+RdcApKw/gjK+/8fula9H2x1x5ROWBtZgkazseP4aP3+tWvXFluymDIFaOX5Q0NDrovmQDqdXlcqTSPhswEJDxACbPwLLENk8kkmpiTyv2IlyGdVrVZ7MUBifU9PT3C1OIG42kMdIrLS1h/P5/PTR/gcVXMJrxvGH4E/8ipwweyUQKrzhB9VMZMqlSo6n8+vk7b+OBHZgYEBeTVHynQVCqCISB/cs/VPZ86c+ZGRkbGQCM602PUqBTCjevDbqB97Dl1r/gOczMI4sKMpPwyahKKTcMaMLuf06dOfWbzs9j9syaZtCtDKPw/sfvWx7kL345VqVTOz6nhfzwzh5uCP7UBxx1fgj2zFnPu/AG/GnbBBeQLUi+lYbKCzmYwaLY6+r3f5nU9cKUYgrrSQY2j3tlXpRPprtXrdtgOanOwtAggIJ43Kvk049S8fRvPUy5jxho/Cm7kWNihOa+G3oPdavW7TifTXhnZvW0VEV5QZiMv1+48C2LZtm6uU+HvlqJTWmju4ODMGcSSIJEZe/TyKO74MG1aRW/oY0rc8BOuPAdMzW32NDLXWrByVUkr8/bZt29xHzwTqk2YBBG3caDIe/qxQKNxRqdV0Z2P7DAgJBjCy+VOoDT8FCBdeYQXyt/0WbFib9jv/3LODSq2mC4XCHRkPf0ZRWZmYFAWI0CYyh/YMbshm0h8oFktaTIODHRIOxl79HOrHfgzpFQAiFFb/XpTWsZkuXXFXAhTJYrGks5n0Bw7tGdxARIb50q5AXMr0b9oEHDhwICEkvmots7VWdHZobCCcLEq7/ga1w89AJmbA+EVkex6BN+NOsH597f6JOm+tFdYyC4mvHjhwILFp06VdwaVWQmzcuNFIU/tYvpBfVq/XbUdX8rAFOVk0jr+Ayr5vQHpdsGENTrYH2VvfC6urr1fht1yBqNfrNl/IL5Om9rGNl+EKxMWbNsge2blzhet6HyqXK4ZIiI72+yTBQRnFwa9FgqaotCt768bIDXQQpNs+JRCiXK4Y1/U+dOTAzhWIO5WuwgJsIiKwlvqzyWTCDbUGUSebfgvhpFEd/g7Cyn4IlYYNa/C6ViM9fwNsWL0I6vd6UgBQqDWSyYSrtf5sBA9voitqDGmBCUf37/jlRCr1rlKpbETHR/0OTPMUqsNPgWQKYAtmjczid4FUAhyUbwgFaAWEpVLZZLOZdx3dv+OXiVb96EIAkbhI4yuFhj8bQeHU8Ri/UCk0jr8AXTsKoTxY04Sb7UFyzr2wYf2GEf5ZIC8DoeHPxoEgX5YLiDXFHhra8e5CPndPtVYzROjw1RNgG6Bx7HmQkFFZt/GRmHM/hJsHWONGu4ggq7WaKeRz9xwa2vVuIrIT2EsuagEiVgzDHzFR40bHt+GSdBFWD8Mv7QbJRFTHLxJIzF53kYOeG0EJCMZaZqM/ck4RxPkVoLX7jx0YXJ9OptZVq1UGOn33R3X8/sgrsEEJJBzYsInMzCVIFJbC6ubrOvW7xCWr1Sqnk6l1xw4Mrj+fFThrZTZt2gQACLT5oOM6hA7mtjm7i0ejefIlEElYy0gkJZ75UYjTJ0fgui6YLW7Yi8g6rkOBNh+cKOPXZAFxQ4c5tHf7MqWch8rlClOHk0gBkfnX9aMIirsA6UFJg1I1gS9/HfDxVbz/v34YTV9Ckr0hXQEBqlyusOu4Dx3au33ZwqWr90xsPBXnWgMS9FuZbMZhZoNpUOETmf8tMP4YLDtIeBZPP5dFNSjgqe8MYejF/w3HS4Et37BGgJlNJptxSNBvnWv5RSuOAmB4927PWn6s0ahjOrByMAjGWNROvARmQiZlcHpU4QfP51HI+Bg+NRvf7euHM/YkyM3DaA1jLFoEkTdQRiAajTqs5cd4924PgIll3hJy1M83JMK3ZTKZnmbTNx0fOTFDuQmk5Gmk9FZ4SQ8jRYlvfK8bo2UFKRmuY/C9n8zHwD/8LfyRV9E1qxvdMzJIJNwbzRGIZtM3mUymZ0iEb4vQwQgeVgAwMDAQaQPjUUcpTAeGSxKEcqmJl579Cf7l+y4OHJ2DoycU6k2BVMLCGIKjLEZKHv7bl+Zi7je+jhVrX8XqNbPxS/cuw6LeOTeUJSAidpSCYDwK4HstmauIh4n0tm3bMoLwzlq9DmaITk7/YzoZhEGAQztfxNETHk6cdlCpCQjBZ72OYNEMPZw82YR4+Vnkc2/HbWsW3YBxAEStXocgvPPEtm2ZOWvWVJmZ1MDAgASgUx7fn85k5lUqNdvpXD1EDMsC3QXCrz1wBP/63hMoVsdw9KSDb/6gCy9tzSCZMNBaIJ0y+Pe/fhIrbvUxq1DDnLsS8BbdhVrxZIwa3jhxgO8HNptNzyty5X4ATw8MDEixfv16AIAr1Tscx2GaDrk/M4RMoHZyC0aOH0WlkYKjLG5fXse/ec8pJBNRAtPwCQ/dX8Kvri+iKxfCD10ceOF/YGTfM5BeLq4MuqGQQes4DrtSvQMA1q9fDxFFhEyG7YO+H1ArOJgOGa5/6iUIYrSqFEaLCrfMDbH+jRUUywpzZ4Z4+/0ljBQVtI4ZwR0PxW1fRFgdBsnklJA+dNDOEb4fkGH7YHxAZKLof2jnYkVyhd9sgjoe/AcgFIw/Cn90C0h640KUkhGGhF9dX4SSjA3rypgzI4Q2FCsJg4QL649h9JXPRecEJNGJ3T/tIiz0m01IEiuGhnYuJqI4FbC4O5vNOMbazq+WZAshPQTFndD14yDpjguQCPBDwvzZAR77VyN48y9V4AcCYmJSwwbkZOCPbkFxx1cgnFQHWIEpU0Ay1ppcNusoi7sn4gDrRBQQTYOtEJV+NU6+dN6uXUFA0xf4tbePYvYMjVATXmPT2EC4eVQPfgfVoX+EcAvXMR4gTHE3PQshAPC6M/Av8Aatw+lh/knB+EX4I6+eZf7PvbQhXDTNZ4ZwUiju+Gr0Xk5m6pWABFjX0Tj985iTcEr4h0hrDQLeAABicPD5LDPf5gcBpoP5J5VAWNoNXTtylvk/T9pzeUWkrDH66uciYgjhAlMFDnEUj4S1Q6jseTw+sZyS5Sc/CMDMtw0OPp8VrjujB0RzwjBER7d6tdB/kmicejlm6xCTcJiURFg9hNEtXwCEmsItYEFCwR/ZCn90O3T14EUt2mSG0GEYAkRz0u6MHuFCL08kEsoYw9PB/NuwAv/05mj3T8ZisYFwc2gcfw7l3X8H4UwVPkCwug7/9C/ANozqGYSKZ0609zLGcCKRUAS9XIDlUhnh/3a6MHiG1eGI4WOyfGasBOW9j6N+7MdtVAKO3jcOQnXtMILyXggng8bJn0VnE8KNX2PbFhMQkZVKASyXCmb00rSYIMcgodA89XJE6zLZaDUDEA7Gtn4BYfUgSE02SEQg4UG4eZBMQteOoHrgSbDxQSqJsLIfteHvgo0P4WQhnAyInPZlHlEY0qsgsIiNiUerUSdzuMGGNTRP/yIK1ibdVMYgUVDE6Kufw6x1n4lBoskJzphD6OoxBGPb0Tj5M/hj28FhbQIaSRjb+iWU930DiRlrkZh9D9zcrZE1mvTkjImNAQQWKSKeZazt/MoflURQ3AVdGYr9P7eJRiYDf3Qbiju+gu47/jNseK0NJQwihcbxn6C853EEpV0ACMItxJQ1ZgInURK6dhTl4i5UD34bidn3In/bb8PN9Ux6dbOxFkQ8SzFjrjamw31AxNjZPPVzWN2Ia/3bFKiNg0T/BDe/FJmeR2ImEXn1RatskJz3FiRmrkVQ3IXGiX9Bc2QzTHMktmYMwIKthZtfjuTsNyIx626o7GIQqXbQ1JE2Bsw0V1HHl31HgInVTTSnCjCJ+wyLO74KJ9sLt3s1+Fp7C+PO5eTc+5Gcex9sWENpz9+huv8fQE4aYMaMtR9BctYbQcoDWxNT2HE78xApAJpljOlcFJAZJDzo6kGE5f1TlCu3CSRiDRtWYYMKyEkjs/BXQE4arOtwC8uRmvsWMGvYoAzW9XZmAWSMASBmtUabtbV659re3oKki+bpX0xth+9ZINFfTBJIRFH2IhQ4rEGl58Et3AYbVpGcvS56fzbRPba5Jiee2qJEW+viGJCSIBVdvRKQAJsAzVMvx0AJTy3biJtD4/jzKO/+WwgnO4mxB4NkAomZbwCpJLxZd4NNOKVgLDO379OYGW5C4eC+MezeegqJpLryIszY/Ie1QwhKe6YKKr0ASPQE6kd/NIkgkQBbDa9rNRIz3wAnvQBs/TakfJdsJW/PBxrNcD2J55/ejx9+axccV8Jovirz759+JSZ0VNfvuF44GNv2xckDiWL2EpVegPyy37guJ/FEBMHMelKVIL6PbN5DGBhsfekYdmw+jvJYA4UZyTP8jZfd9xeieSrq+7t+5QotkKiM0Vc/CzbB5FQSsQXJBNyuFVPexUxEYGYtAD4lpWyNQp8Eer7oJgZfOYG//MRzOHW8ikYtxF/+8fP4xQuHwcyQ8nJiAgZJD7oW9f1F9G72OnMNZ+CPbo8qiWLe4clQrqkWPjOzlBKAPaUYMJMV7StH4NSxKv76z1/EiwMHIZVAvisJUsCL/Qfx46f24a43LcDvfHAdFi3pQhjaC7s8js3/6BYYvwjhdkAVL2sIN4fqwe/CyS9Ftuc91wgSXd8h7gwyigjHlZS3hGF4TdTYRIDRFoUZSfzm79+Du+69Bc8/vQ+Hh0oAgJ7l3XjLQ0tw55sWYPb8LLS2l4h3CGwtmidfigMj7pySdCeN0o6/gpvthdu95tpBoutwF0pK0iY8LpjplJxE9jchCPMX5fHIb67BRz//IHL5BKQkfPBPNuC9738DFt3aBaXosnyuaRyHP7YDQiamrlLnskAicQYkao7G2cn0qiyWQoCZTglYDJOUACavHzAIDEZP1jFjThor75qDJStn4pbeAkZO1BD4+tJrxRakPPijW2H80QiE6aR61RZIVDuM0a1/EQM300n8xCQlYDEsiHCAJ7k0mQiQSkBri3sf6MH6h5dGoIMkXF7GQQBzZP47tVCZDYSTi075dv+fSQaJ2m/FOJLTAQUye43WLYaQSXUFjVqIVW+YCwCoV0MIQZfN+aebp+CPbe8w839+JSjv/Xs4uaVIzXvrJBwfT82MAaM1QGavCKB2N5tNLaWkNjUlXhm4xRw1foxuh26cBKaoXPqaAvhxkGioDZVEbfD/UlKz2dQMtVsEwcgQmE84joMpqUi8zFVtnHop3vnTgKauBRK9MokgUfsu6zgOwHyiFmBIrFz55goR7fJctwM6gzju+xuBP7IFpLzp0bzJBqTS8Me2o7j9y5MIErXn23quCyLatXLlykqLI+gXSjmTgwZec9u3h2BsEKZxYkK1zPSYRSjcAqrD30Vl6MmOZShlZo5kjV+caQQhejHqC73e9jbKsRunXuqoaZ1XVkmUQWnwr6Lehc7MDMhaAxC9OK4AWuDlSqUayqhDlK9v2/el+/46u3FVgNlidMvnYZsjnXYfLIWQ5Uo11AIvR7xQzNTTs+KgZrPTSySunxuIT8aC4i7o2tGL9v1dzoFkqxKp9bCth73EI37duX/PV3gfEUj0hTMpYQcoATNzJGOzs6dnxUFmJgFAEhFLFs94nsvAdeoQYgMCRY0f9sKVMXyOII0FrKVxoQGAJEBJhqMYrsPwXEbSYyQ9i1TyzCM94dH6v6RnkfSiv3EdhuMwlGS0kuSJn2/GPx9nff5EkKi06+uQiRlnilnHu36uj/X3PJeJxTMxE5xUAwMDAICA9dNhGP6nyQaELkfwIAFyc2A2cd+fB2YbLShTjFpFQlCKISUgBEPQOGgIawGtCdoQ/JAQhAJB6zkgGEux0KLnSJA0vrWJIoYRKRhKnVEgRzFc144rk+MwlGAIeQbf4Ph9jQGMIRgG2FqQzKG8bxOEW0Bq7r2QXjfISYJtCDbNmMZsKkvArAjDkALWTwPAwMAAKKaJ423btmXyCdrtuO68IAht25lC2QIUTfVk3YBf2oPakQFUh58GCTkuACUZIMAYoNEUKFclxsoKxbLEaElhrKRQqkqUKhLVukTDF2j6hCAQCDVBa4p2KRPYnm3OJzq7ljAFAUKcUTDVUgLHIuFxZCkSBtmMQS5t0JU3mNml0Z3X6Mpp5DIGCc9CKQY4VshmEyxyUJnFSMy8A6nZd8MtLAcJLxpkxUC7S8GYYV3XEWEQHCs1efmaFk0cEXF/f79as2ZN9eCe7d9Pp1K/HYYl29bqxNhPgg2qw0+hMvR9hOXdcFWAXDYJYwxKFYn9pzwcOubiyAkXR085ODXiYKwsUW9IhLFgW/OdW4IjigRH8c/U2t3El43QthTDWEAHhIYvwCxjy3HGgrReJyTgKkY6aZDPGczq0pg/J8DCuQEWzQ8wd5ZCPtkEBVvQHNqMyr4+uIUVyPY8jNS8X44Nod9Wa0AEm06lxKgffH/NmjXV/v5+RUSazhoKvXf7r+Qzmaeq1app22TQuM1LVw9jZMtfwB/ZgnRagimJg0cT2LLLw+C+BA4cTmC0qNAMIjMtRGSWpeR4h7bYgscZgiIXe24z7mSUatD5/s3j/82gMzGJIWhLiDItIOExZhRC9C4MsGppE7cvb2Dh3CZgG6jXGcnZv4Tu2/8jZHJ25BbapATMbDKZjCxVqw/3Ll39vZbM6QxZNAN79riHRLgzkfB6fN+37WjBJVIwQQknf/ohcPMQvFQOP92cwtPP5bDrQAK1uoAQGA++hGgJOS4jmwShtnGXjT9TfOJmbeQGgpDATMimDFbc2sA731rGG+9ooFEtQWaWYfabPhOfI7SDp4ut53mi2fSHFlpnBZYtCyJuopgTkKI4S9Ly5b4Q9EQymQJzG84F4t1fO/wMTP0gfNuNT395Nj7ztbnYsisqGM1lDNKpKOhCvIATA7dOxgXHU87xYDMSpKMYmZRFLq1hGdi8I4VPf3kePve/ZsGIGdDl3agfHYghZNsW/59MpiAEPUHLl/tR5hctpTirBhsAW/6baqUatnM4NNsQRNHOKJYVjAHkhKga/Dqk7puYbYiIxGqsLGFMXKFrdVuHS1cr1ZAt/81EWZ+lAERk+/r65MKlq/cEYfCDXC5LDOhJn+5lmkgv2AA4M5HxivjUHxzD7z12Covn+whCQqkaRfLGthaLxyPyacBhBhoPSKOUkloZjC9QqkoEIWHJwiY+8Jsn8IkPnIAniqDEfKTmvQWsG5PudRnQuVyWgjD4wcKlq/f09fXJiWwwdL6BkccODK53XO+f640GT/qsYLYglUJQ3IGRVz4PXR1CJuOhGSawayiBVwaTGNybwNGTDsrVFsVrlKMrFSsERRVsEwPAs/DLNriK1wSDdE4QyhEYZUxk2YxpVUoz8hmDBXNCrFrawF0rm1i2uAFPNVGtBHDyyzDjrg/Cyd3aHgVgtqlkksLAf9u83pUD5w6QpPNVixCRPbh320+zmey6Wq1mJ31yWKwENiyjevA7qAw/A9s4goSr4bgu/NDDSMnF4eMuDh5xcOi4i2MnHYwUFap1gWZsIcZTQIFxzuAoBeQ4EJsQmF3hUVdLoVpxBzPALcTRAmYCrgAClAQ81yKTinCBebNDLJwXomdBgAVzQszI+3BVgDAI0AwUZGoRsosfQmbRwyCVaovwAZh0Oi0q1cqLi5euuXfirKCLKYAkIjN8YPsj+XTuW6VyuT0pIVtAKAiVgvFH0Tz9ChonXkJzdAfYPwGJBhwHkEqBoRCEDip1hWJF4fSYwsiYwkhRYqwsUa5IlGsS9UYMAoURCGRMBADZGC7mc60DXySKpzPp5hlYOQKDkgmLXNogn7XoLmjM6tLo7jKYkdco5DQyKQ1PhQA0jNYIQ4JBEiIxF173aqTm3IPEzLsg3DxsWBtHQy9tg/iKU798LidLtdp7FvWuePJ842PpwpPDwcN7d7yYzaTvqdbqbZoeGm8n4US1fyCYoIiwMoygtAd+aS/CyiGY5ilAlyHgQwoLKQEpBYgkGAKGJUItY8EL+EH0CDUhCAhBjAiG8WMc0JkI5tAZnEEpnIGBY6G7roXnRA/HsXCkgRQGBANmC2NsBAVbAYsEoHKQyVlwM4vgFpbCyy+Dk1kI4eWjsFw3onoBEpdlmtiG8XnCZVswk06nZLVae2nR0lXrYloAe1ktKecMjx6oVmuG2jo8eqIkFEi4USs4M6xpwAYl6MZJ6PoJ6PpxhLXjMM1R2GAMNqyCTQOwTRBrEDSILATxeD4OiiLt17oDOssUnDnMiepmz5wGUgQlswBDgkkB5IFUKmL0crugEt1Q6blwUvMgU3OgkrMh3ByETMaNoGFULsb6DE/AFZBV1Ia/j+S8N0M4mctKFSPgJy2b9fr6+UsuPDxaXSBtMMx9kmjVjw7u2fadQiH/rmJbJ4hPCPHZgHW9VbgMkIB0C5CJWUh03xG9jhnMGmx8sG7A6nrEvKFrsGEt/rke/96HtQHYhNEpow1h2UaZUIuetcUGRhIkFIgUhHQiRZQehJOCUEkIlYZw0tGzm4FQGZBKgqQXET5P/G5WA2xgw8qZYIXEFVQM8zg3ommOonnyZ3DyS+B1xZ1I8Yzk812W2RTyOVkslr6zeNmaCwr/ggoQXY8yM+joLvWhRqP5kKOU1NowUbvLdF6b7zFrQIc4079A468jJw3l5uLFFREDHtF5Fqfl/HmCJ+WzDCFd5Du0rBS33BZbcHy0y7oZv+uEItbWd7jKwI7IAWSkVP7IK2DbhD+yBW5+xTixdXRs/hrTz45SaDSagTL2Q8wXDx7oEmYkCgj3bvtkd3f3H42MjBohOm3QDr/2aO+C90vXyOFP52GjpvbQNwVFBKU90VyE2tH4rMNEcUVhBdz8Msjk7NfufmvNjBndcnR09FOLlq752MV2/yUsQPR+fX190sj0J0vF0sZUKrW00WjYSccGJqOzluj1AxmSgK4fRfPkz6AbJ0DCA0kHYCCsDMP6JYAkkslZZykgM9tUKiVKxdIeI9Of7Ovrk5cq9VeXmjXH3Aei3uahPYPvF4L+WQhh4nkzN+ZM9qlQaLbwuu+E27UaYeUg6kf+Gbp2CNLrQqb3Ebj520AqEdPInTUIwgpByhq8v3dZbzOK4y7e8yku7Ys2GmaWC5et7K9Ua18sFPLK8g02buu6VMj5gNURbrBgA1g3kJh1NxKz3xRTFTReG/gV8qpSrX1x4bKV/ZHp32guDc5f3mW5r09WfXy4WCxuyabTim8qQfsPFUjABiWo9AKo7GI4uVujrIJwVnDJzCabTqtisbil6uPDfBmm/4oUgIh4E4A1a9YEWttfD0NdV1GTv70pqakgSnWQXvhOSK/rTOo6YXMqpUiHuq61/fU1a9YEm2KZTTo3yXjl0O5XH+sudD9eqVY1M6ubIpoKgyBxPqNLRDqbyajR4uj7epff+cSlov6rdQETACJWvcvvfKJYKn6mq6ugGAhvimcqik30+XL+sKuroIql4mdi4asrEf7Vzggy/f39avGy2/9wZHT0m91dBcfaDmyCez1mB2fl+6y7uwvOyOjoNxcvu/0P+/v7Fa6C8Iuu8oyZANDQ0JDrojmQTqfXlUoVLQTddAdTcFnLOp/Pqlqt9mKAxPqenp4AAF+u379WCxAHGB9Hb29vMyg239loNHbkc1l10xJMkfBzWdVoNHYExeY7e3t7m8DHcTXCv6YxcUSfsH19fbJ37dpiqdF4lx8E+7PZtLJ8UwnaJnxmnc2mlR8E+0tjjXf1rl1bjEq8PmGvG0Mh9/VJ2rjRHBjc3JPKZJ/1PHdJqVzRgm66g8kWfj6XVb4f7K9XKw/0rlw7FCF9G821VWlea2iycaPp7+9XvSvXDtWrlQd839+Wz2UV37QEk1nXFwvf39YSftTZs9GgUzhKW/nn5s39hTnd85/KZbP3jo6OabppCa5Z+N3dXapcqfz0xOjRh9eu3VC80ly/rRZgIkbQ19cn167dUNRHRh6oVCqbZnR3q2hAleWborzSYM8yADOju1tVKpVN+sjIA2vXboh9Ppn2JJeTxEHXqj07OrTz06lk6qP1RgNa6zaXlb2udr1RSslUMol6o/4n83tW/Jdz17ZjFWAiTkBEdnjf4GMJz/2KUjJbrdZuuoTLMPmZdFppYyphGPzugt6VT7SKdK821ZsSF3AuTkBEtr+/Xy26deUT5XLlvjAMX+7u7lJRQMs3D5HO08ABwHZ3d6lQm5eb5cp9C3pXPhG3cdt2CL/t4+I3bNig+/v71dJVd237+dY9b65Uq3+eSCREMpkUzKyvOy1dh9C2MbNOJpMikUiIWq3+5z/fuuvNi1bdta2/v19t2LBBTx3A3EZu2pbvOrxv+4OO434pnUmvLBZLsNbesLGBtWykFLKQz6NSrQ0aHfz+LbeufqZd/n7KLcDExlNmpv7+fnXLraufObXv8BtrtdofO45Tz+dykpmttTeOW7DMlpltoZCTruPUK+XKHz/3T0+/8ZZbVz/T39+vYtoeO/VHTFNw9fX1yY0bIwDj2MHtq6XwPiWkfDcRoVqt2qiBo5OKTifXzzMzMpmMADMafvPbUqg/mrd42fZz1wbX5Yxx6haCBgYGZMu/HTm4++2S8HHP8+6zlhE3pLY6k+l14OYtAEqn00IKgUDrF6zWH5+7ePkPAaC/v1+tX7/etCvQ67xpRWf3IKJl7o4f2fMIDH9IKec+RylUqlVYazVAou2sZW2K6oUQKpvNIPBDGBu+4CXdz3bN6n3yfPd/PS5xfcucyLaIKZiZ5i5Y9uTcRcvv19Y82Gg2vimFDLq7ulTCc0W8oLrD6xAtA5qZbSKREF1dBSWlDCrl6jf9ZuPBuYtuu79rVu+TDFCLqOF6Ch+dZl6ZWQIYz3lPHz2w0hjzPmPMexOJxFKlJBr1BvwgsBGjKYsYcLperizuB4u+i+e6IplKIgw1ms3mXsv4hg7Dx3tvu31wAkAmJhPKndYW4HznCUTEsUUQM+f3Ds5ZuPRjWozcocPw4Vqt/jVj7XAmnRZdhbxKpVJCCEHMbJihmWGitLotDENxyt76LDZCCEqlUqKrK6/S6bSw1g7XavWv+c3mw//3m9+9Y+GSFR/rve32QWYW8Y7nThI+Oj3AYmYxMDAgJoIhJ05sy1CQeAsTv8Ma+1Zr7apMJutJKaBDjSAIEGoNYwzH6efE+6QzukYX2tETGwM5HrEqpJTkOA5c14FSCkYb1Oo1H0Q7gsD/MRt+OqXlc3PWrKm23i8O7q67mZ+2CnDO2UIrYDprB40dO9BTrtbvAdt1bsK9PQj0SgLmJBKeq5QDIoK1FtbacSIHANBanzVDSwoJIQSkECAhIOIHM0PrEL4fBFrrE45yBuvN+tYw0C/Onzv7pa55vUPncWOY6MowbUpNp5UyDBDRa2HS559/MtuVnrcolXSX1X1/mYRaIpTodR23u1QuL+juKojTp0dmz5w5Q8S7G1JKlMplm0mnT46NFW0ulzsShOGoteaAsXZ/ykvs0cbs2b7n58OPPPJvK6/9Tv0KWM/TRegTr/8PimdReKiqq/oAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 장난스럽지만 또렷한 탐정 놀이, 아이가 AI의 선생님이 되는 기분
+   IDEA: 탐정의 사건 파일 — 사건마다 성격이 다른 세 장의 파일을 넘기며 해결
+   PICTURE: 표정이 바뀌는 엉뚱이 AI 로봇과 말풍선, 수 모형·사탕 그림
+   COLOUR and TYPE: 마법사 보라 바탕, 흰 사건 파일, 금빛 강조 / Jua + Gowun Dodum
+   LAYOUT: 한 열, 휴대폰 우선, 사건 진행 → 로봇과 말풍선 → 선택 카드 */
+:root{color-scheme:light dark;--bg:light-dark(#4a2a8a,#1b1030);--paper:light-dark(#ffffff,#271a40);--ink:light-dark(#1d1630,#f2ecff);--soft:light-dark(#6b6385,#b9add6);--gold:#f5b82e;--gold-ink:#3a2600;--line:light-dark(#e6e0f3,#3d2d5c);--ok:light-dark(#127a4a,#5fd39a);--no:light-dark(#c2362b,#ff8a7f);--tint:light-dark(#f4f0fc,#33244f);--vio:light-dark(#6a43c9,#b99cf5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.jua{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:680px;margin:0 auto;padding:22px 16px 6px;color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hat{width:48px;height:48px;flex:none;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.top h1{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.1}
+.top p{margin:2px 0 0;font-size:15px;color:#e5dcff}
+.sample{margin-left:auto;font-size:13px;color:#d6c9ff;border:1px solid #8b6fd1;border-radius:20px;padding:2px 10px}
+.track{max-width:680px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;align-items:center;color:#e5dcff;font-size:14px;flex-wrap:wrap}
+.track .dots{display:flex;gap:6px;flex:1;min-width:160px}
+.track .dots span{flex:1;height:8px;border-radius:8px;background:#6f50b3;transition:background .3s}
+.track .dots span.on{background:var(--gold)}
+</style>
+<header class="top">
+  <img class="hat" src="data:image/png;base64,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" alt="수학마법사" width="48" height="48">
+  <div>
+    <h1>엉뚱이 AI 사건 파일</h1>
+    <p>자신만만한 AI의 풀이, 맞으면 인정하고 틀리면 가르쳐 주세요!</p>
+  </div>
+  <span class="sample">체험판 · 사건 3개</span>
+</header>
+<div class="track" id="track" hidden><span id="tracklabel"></span><div class="dots" id="dots"></div></div>
+
+<style>
+.file{max-width:680px;margin:14px auto 40px;padding:0 12px}
+.tab{display:inline-block;margin:0 0 -1px 18px;background:var(--gold);color:var(--gold-ink);font-family:"Jua",sans-serif;padding:6px 16px 4px;border-radius:12px 12px 0 0;font-size:15px}
+.card{background:var(--paper);border-radius:22px;box-shadow:0 14px 40px rgba(10,0,40,.35);overflow:hidden}
+.scene{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:22px 20px 10px;align-items:start}
+.bot{width:110px;height:120px}
+.bubble{position:relative;background:var(--tint);border-radius:18px;padding:14px 16px;font-size:17px;animation:pop .35s ease}
+.bubble::before{content:"";position:absolute;left:-10px;top:26px;border:10px solid transparent;border-right-color:var(--tint);border-left:0}
+.bubble .who{font-family:"Jua",sans-serif;color:var(--vio);font-size:15px;display:block;margin-bottom:2px}
+.problem{margin:0 20px 6px;padding:10px 16px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+.problem small{display:block;font-size:14px;color:var(--soft)}
+.problem .eq{font-family:"Jua",sans-serif;font-size:clamp(24px,6vw,30px);white-space:nowrap}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes wob{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
+.bot.wob{animation:wob .45s ease;transform-origin:55px 110px}
+@media(max-width:520px){.scene{grid-template-columns:76px minmax(0,1fr);padding:18px 14px 8px;gap:10px}.bot{width:76px;height:84px}.bubble{font-size:16px}.problem{margin:0 14px 6px}}
+</style>
+<main class="file">
+  <span class="tab" id="tab">사건 파일</span>
+  <section class="card" aria-live="polite">
+    <div class="scene">
+      <svg class="bot" id="bot" viewBox="0 0 110 120" aria-label="엉뚱이 AI">
+        <line x1="55" y1="6" x2="55" y2="22" stroke="#9a77ea" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="55" cy="7" r="6" fill="#f5b82e"/>
+        <rect x="14" y="22" width="82" height="64" rx="22" fill="#7d55d6"/>
+        <rect x="14" y="22" width="82" height="22" rx="11" fill="#9a77ea" opacity=".55"/>
+        <rect x="24" y="36" width="62" height="36" rx="14" fill="#efe9ff"/>
+        <g id="eyes"></g>
+        <path id="mouth" d="" stroke="#2a1a4f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g id="sweat"></g>
+        <rect x="30" y="88" width="50" height="26" rx="10" fill="#5e3db0"/>
+        <circle cx="55" cy="101" r="5" fill="#f5b82e"/>
+        <rect x="4" y="46" width="10" height="20" rx="5" fill="#5e3db0"/><rect x="96" y="46" width="10" height="20" rx="5" fill="#5e3db0"/>
+      </svg>
+      <div class="bubble" id="bubble"></div>
+    </div>
+    <div class="problem" id="problem" hidden></div>
+    <div id="area"></div>
+  </section>
+</main>
+
+<style>
+.area{padding:12px 20px 22px}
+.ask{font-family:"Jua",sans-serif;font-size:19px;margin:6px 0 4px}
+.sub{font-size:14px;color:var(--soft);margin:0 0 10px}
+.choices{display:grid;gap:10px}
+.btn{min-height:52px;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;font-size:16px;line-height:1.45;transition:transform .12s,border-color .2s,background .2s}
+.btn:hover{border-color:#9a77ea}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn .k{display:inline-block;font-family:"Jua",sans-serif;font-size:13px;color:#fff;background:#7d55d6;border-radius:8px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.btn .k.est{background:#c98a00}
+.btn.used{opacity:.45;pointer-events:none}
+.btn.hit{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}
+.part{border-style:dashed;font-size:17px}
+.main{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);text-align:center;font-family:"Jua",sans-serif;font-size:19px}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.pic{margin:4px 0 8px;background:var(--tint);border-radius:14px;padding:10px}
+.pic svg{width:100%;height:auto;display:block;color:var(--ink)}
+.fix{background:var(--tint);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:16px}
+.mission{display:grid;gap:10px;margin:4px 0 14px}
+.mission div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--tint);border-radius:14px;padding:10px 14px}
+.mission b{font-family:"Jua",sans-serif;font-weight:400;font-size:17px;display:block}
+.mission small{color:var(--soft);font-size:14px}
+.num{width:34px;height:34px;border-radius:10px;background:#7d55d6;color:#fff;display:grid;place-items:center;font-family:"Jua",sans-serif}
+.badge{display:flex;align-items:center;gap:14px;background:var(--tint);border-radius:16px;padding:14px;margin-bottom:12px}
+.badge>svg{width:64px;height:64px;flex:none}
+.badge b{font-family:"Jua",sans-serif;font-weight:400;font-size:22px;display:block}
+.stars{display:inline-flex;gap:3px;vertical-align:-4px}
+.stars svg{width:22px;height:22px}
+.parent{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:15px;color:var(--soft)}
+.parent ul{margin:6px 0;padding-left:20px}
+.parent a{color:var(--vio);font-weight:700}
+.problem{position:relative}
+.vert{display:inline-grid;grid-template-columns:repeat(4,1.05em);font-family:"Jua",sans-serif;font-size:clamp(28px,7vw,34px);line-height:1.15;text-align:center;margin:4px auto 2px}
+.vert .carry{font-size:.55em;color:#d2342a;align-self:end}
+.vert .sum{color:var(--ok)}
+.vert .bar{grid-column:1/-1;height:3px;background:currentColor;border-radius:2px;margin:3px 0}
+.problem[data-show=split] .stamp{top:auto;bottom:16px;left:12px;right:auto}
+.splitpic{display:block;width:min(100%,230px);margin:4px auto 0;height:auto;color:var(--ink)}
+
+.stamp{position:absolute;right:12px;top:30px;font-family:"Jua",sans-serif;font-size:30px;line-height:1;color:#d2342a;border:4px solid #d2342a;border-radius:12px;padding:6px 10px 4px;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 4px #d2342a;background:color-mix(in srgb,#d2342a 6%,transparent);transform:rotate(-14deg);pointer-events:none;animation:stampin .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampin{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}60%{opacity:1;transform:rotate(-14deg) scale(.9)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translateY(3px)}60%{transform:translateY(-1px)}}
+.card.thud{animation:thud .35s ease .25s}
+@media(max-width:520px){.stamp{font-size:26px;right:6px;padding:6px 9px 4px}}
+</style>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const bubble=$('bubble'),area=$('area'),problem=$('problem');
+
+const CASES=[
+{title:'사라진 받아올림',grade:'2학년 덧셈',prompt:'47+38은 얼마일까?',math:'47 + 38 = 715',
+ parts:[
+  {t:'일의 자리 수끼리의 합은 7+8=15,',fb:'7+8=15는 맞는 계산이야. 다른 곳을 찾아봐!'},
+  {t:'십의 자리 수끼리의 합은 4+3=7이야.',fb:'4+3=7도 맞아. 그럼 어디가 이상한 걸까?'},
+  {t:'이제 십의 자리 수끼리의 합부터 차례로 쓰면 715!',bad:1,fb:'들켰다! 15를 그대로 7 옆에 붙여 버렸어. 그런데 그게 왜 안 되는 거야?'}],
+ verdict:'wrong',
+ hint:{right:'고마워! 그런데 47, 38 모두 50보다 작은데, 더해서 <b>700보다 클</b> 수 있을까?',half:'답이 맞을까? 47은 50보다, 38은 40보다 작아. 둘을 더하면 얼마쯤일까?'},
+ verdictOk:'뭐? 내 답이 틀렸다고? 그럼 내 말 중에 어디가 수상한지 짚어 봐!',
+ clueQ:'엉뚱이의 말 중 수상한 부분을 눌러 보세요.',
+ teach:[
+  {id:'ok',k:'풀이',t:'일의 자리 수끼리의 합 15는 10+5야. 그러니까 일의 자리에는 5를 쓰고, 10은 십의 자리로 받아올림하여 십의 자리에는 1+4+3=8을 쓰면 되지. 그래서 정답은 85야.'},
+  {id:'drop',k:'풀이',t:'일의 자리 수끼리의 합 15에서 일의 자리에는 5를 쓰고, 십의 자리에는 7을 써. 그래서 정답은 75야.',back:'75라고? 47+38은 40+30=70에 7+8=15를 더한 거잖아. <b>70+15</b>가 75야? 일의 자리 15 중에서 <b>10</b>은 어디로 갔지?'},
+  {id:'ten',k:'풀이',t:'십의 자리 수끼리의 합 4+3에 일의 자리에서 받아올림한 10을 더하면 17이야. 그래서 정답은 175야.',back:'175? 47이랑 38을 더했는데 100이 넘어? 낱개 10개를 묶으면 <b>십 모형 몇 개</b>가 되지?'}],
+ learned:'아하! 일의 자리 15는 <b>낱개 10개+5개</b>구나. 10개를 묶으면 십 모형 1개! 그래서 4+3+1=8, 정답은 <b>85</b>야.',
+ answer:'47 + 38 = 85',show:'v',va:[47,38],pic:null,fix:'',
+ tr:{label:'엉뚱이에게 낼 시험 문제',math:'□ + □',say:'나 이제 받아올림 완전히 알아! 못 믿겠으면 시험해 봐. 문제는 네가 골라 줘!',
+  ask:'엉뚱이가 받아올림을 정말 배웠는지 알아볼 수 있는 문제는?',sub:'받아올림이 생기는 문제여야 시험이 돼요.',
+  opts:[{t:'23+45',back:'3+5=8이라 받아올림이 없잖아. 이건 예전의 나도 맞혀! 이걸로는 내가 배웠는지 알 수 없어.'},{t:'36+48',ok:1},{t:'50+30',back:'일의 자리가 0+0이라 받아올림이 안 생겨. 좀 더 까다로운 문제를 내 줘!'}],
+  win:'좋은 시험 문제야! 6+8=14니까 일의 자리에 4를 쓰고 1을 받아올려. 십의 자리는 3+4+1=8. 그래서 <b>84</b>! 시험 통과지?',answer:'36 + 48 = 84'}},
+{title:'정답인데 수상해',grade:'2학년 덧셈',prompt:'69+78은 얼마일까?',math:'69 + 78 = 147',
+ parts:[
+  {t:'일의 자리 수끼리의 합은 9+8=17이니까 일의 자리는 7이야.',fb:'9+8=17에서 일의 자리에 쓰는 수는 7. 여기는 맞아!'},
+  {t:'십의 자리 수끼리의 합은 6+7=14니까',bad:1,fb:'헉, 6+7은 13이잖아! 그런데 이상하다… 답은 왜 147이 맞는 거지?'},
+  {t:'정답은 147!',fb:'69+78의 답은 정말 147이 맞아. 답 말고 <b>풀이</b>를 살펴봐!'}],
+ verdict:'half',
+ hint:{right:'정말 풀이도 다 맞아? 내가 쓴 덧셈을 하나씩 다시 계산해 봐!',wrong:'잠깐! 69+78을 직접 계산해 봐. 내 답 147, 정말 틀렸어?'},
+ verdictOk:'답은 맞았는데 풀이가 이상하다고? 답이 맞으면 다 맞는 거 아니었어? 수상한 부분을 짚어 봐!',
+ clueQ:'답은 맞았어요. 그럼 풀이의 어느 부분이 수상할까요?',
+ teach:[
+  {id:'mem',k:'풀이',t:'6+8을 계산해서 14야.',back:'6+8=14는 맞아. 그런데 십의 자리 수끼리 계산해야 하니까 6+7이잖아. 8은 78의 일의 자리 수야. 그럼 십의 자리 14는 어디서 나온 걸까?'},
+  {id:'ok',k:'풀이',t:'일의 자리의 계산 17에서 10을 받아올렸으니까 십의 자리는 1+6+7을 계산해야 돼.'},
+  {id:'137',k:'풀이',t:'6+7=13이니까 십의 자리는 13이고, 정답은 137이야.',back:'137이라고? 어림해 보면 69+78은 70+80=150에 가까운데, 137은 너무 작지 않아? 일의 자리 계산 17에서 생긴 10은 어디로 갔지?'}],
+ learned:'아, 십의 자리 계산은 <b>1+6+7=14</b>구나. 답이 맞아도 설명이 틀릴 수 있다는 걸 알았어.',
+ answer:'69 + 78 = 147',show:'v',va:[69,78],pic:null,fix:'',
+ tr:{label:'세 친구 AI의 풀이',math:'58 + 67 = 125',say:'내 친구 AI들도 같은 문제를 풀었대. 셋 다 답은 125야. 그런데 설명까지 다 맞을까?',
+  ask:'설명이 틀린 친구 AI를 찾아 주세요.',sub:'답은 셋 다 맞아요. 설명을 한 줄씩 따져 보세요.',
+  opts:[{t:'<b>반짝이</b> · 8+7=15에서 5를 쓰고 1을 올려. 1+5+6=12이니까 125.',back:'반짝이는 받아올린 1까지 더했어. 1+5+6=12, 정확해! 다른 친구를 봐.'},
+   {t:'<b>뚝딱이</b> · 8+7=15니까 5를 써. 5+6=12이니까 125.',ok:1},
+   {t:'<b>똑딱이</b> · 50+60=110, 8+7=15. 110+15=125.',back:'똑딱이는 십끼리, 일끼리 나눠서 더했어. 110+15=125, 이것도 맞는 방법이야!'}],
+  win:'찾았다! 뚝딱이는 5+6=11인데 12라고 했어. 받아올린 1을 빼먹고 답만 맞게 쓴 거야. 아까 나랑 똑같은 실수네!',answer:'58 + 67 = 125'}},
+{title:'억울한 엉뚱이',grade:'2학년 덧셈',prompt:'39+26은 얼마일까?',math:'39 + 26 = 65',
+ speech:'이번엔 새로운 방법을 써 봤어! 26을 1과 25로 가르면 39+26=39+1+25. 39+1=40이고, 40+25=65. 어때, 멋지지?',
+ verdict:'right',
+ hint:{wrong:'억울해! 39+26을 평소 방법으로 직접 계산해 봐. 정말 65가 아니야?',half:'내 방법이 이상해 보여? 평소랑 다를 뿐인데… 한 줄씩 따져 봐!'},
+ verdictOk:'와, 믿어 줬구나! 그런데 왜 맞는지 <b>증거</b>도 보여 줄 수 있어?',
+ clueQ:'엉뚱이의 방법이 맞다는 증거 카드를 고르세요.',
+ proof:[
+  {t:'39에 1을 더했으니까 답에서 1을 다시 빼야 해. 그래서 64야.',back:'내가 39에 1을 더한 건 맞아. 그런데 그 1은 어디서 가져왔지? 26이 25가 됐잖아. 그래도 또 빼야 할까?'},
+  {t:'26을 1과 25로 갈랐으니까, 1을 39에 옮겨 40을 만든 거야. 40+25=65.',ok:1},
+  {t:'덧셈은 꼭 일의 자리부터 더해야 하니까 틀린 방법이야.',back:'평소 방법으로 해도 65가 나오는데, 그럼 내 방법이 틀렸다고 할 수 있을까? 방법은 하나만 있는 게 아니잖아!'}],
+ learned:'맞아! 26에서 1을 가져와 39를 40으로 만든 거니까 아무것도 빼지 않아도 돼. 수를 옮겨도 전체는 그대로야. 무조건 의심하지 않아 줘서 고마워!',
+ answer:'39 + 26 = 65',show:'split',pic:null,fix:'',
+ tr:{label:'엉뚱이 방법 따라 하기',math:'48 + 27',say:'내 방법 마음에 들어? 그럼 48+27도 내 방법으로 바꿔 줄래?',
+  ask:'엉뚱이 방법으로 바르게 바꾼 식은?',sub:'몇십을 만들려면 어느 수에서 얼마를 가져와야 할까요?',
+  opts:[{t:'48+2+27',back:'48에 2를 더했는데 27은 그대로야? 그럼 2를 더 더한 셈이라 답이 2만큼 커져! 2는 어디서 가져와야 할까?'},
+   {t:'48+2+25',ok:1},
+   {t:'48+2+25−2',back:'또 빼면 안 돼! 2는 27에서 가져온 거라 이미 25가 됐잖아. 한 번 더 빼면 2만큼 작아져.'}],
+  win:'맞아! 27에서 2를 가져와 48을 50으로 만들면 50+25=<b>75</b>. 몇십을 만들면 계산이 쉬워져!',answer:'48 + 27 = 75'}}
+];
+
+const VERD=[['right','답도 풀이도 맞아요.'],['wrong','답이 틀렸어요.'],['half','답은 맞는데 풀이가 이상해요.']];
+let ci=0,miss=0,used=[],stars=[];
+
+function face(m){
+  const E={smug:'<circle cx="42" cy="53" r="6" fill="#2a1a4f"/><circle cx="68" cy="53" r="6" fill="#2a1a4f"/><path d="M34 43 L48 46 M62 46 L76 43" stroke="#2a1a4f" stroke-width="3" stroke-linecap="round"/>',
+   think:'<circle cx="44" cy="51" r="6" fill="#2a1a4f"/><circle cx="70" cy="51" r="4" fill="#2a1a4f"/>',
+   happy:'<path d="M36 55 Q42 47 48 55" stroke="#2a1a4f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M62 55 Q68 47 74 55" stroke="#2a1a4f" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+   oops:'<path d="M37 48 L47 56 M47 48 L37 56 M63 48 L73 56 M73 48 L63 56" stroke="#2a1a4f" stroke-width="3" stroke-linecap="round"/>'};
+  const M={smug:'M44 63 Q55 72 66 63',think:'M46 66 L64 63',happy:'M42 62 Q55 77 68 62',oops:'M46 68 Q55 61 64 68'};
+  $('eyes').innerHTML=E[m];$('mouth').setAttribute('d',M[m]);
+  $('sweat').innerHTML=m==='oops'||m==='think'?'<path d="M88 34 q4 7 0 10 q-4-3 0-10z" fill="#7cc8ff"/>':'';
+  const b=$('bot');b.classList.remove('wob');if(m==='oops'){void b.offsetWidth;b.classList.add('wob')}
+}
+function say(html,m){bubble.innerHTML='<span class="who">엉뚱이 AI</span>'+html;bubble.style.animation='none';void bubble.offsetWidth;bubble.style.animation='';face(m||'smug')}
+function render(html){area.innerHTML='<div class="area">'+html+'</div>'}
+function on(sel,fn){area.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>fn(b.dataset.v,b)))}
+function go(label,fn){render('<div class="choices"><button class="btn main" data-v="go">'+label+'</button></div>');on('button',fn)}
+function prob(c,math,color){problem.hidden=false;problem.innerHTML='<small>'+(c?c.prompt:'')+'</small><span class="eq"'+(color?' style="color:'+color+'"':'')+'>'+math+'</span>'}
+function track(n){
+  const t=$('track');t.hidden=false;
+  const names=['판단','단서','가르치기','해결'];
+  $('tracklabel').textContent='사건 '+(ci+1)+' / '+CASES.length+' · '+names[n-1];
+  $('dots').innerHTML=names.map((_,i)=>'<span class="'+(i<n?'on':'')+'"></span>').join('');
+}
+function starRow(n){return '<span class="stars" aria-label="별 '+n+'개">'+[0,1,2].map(i=>'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="'+(i<n?'#f5b82e':'#cfc6e3')+'"/></svg>').join('')+'</span>'}
+
+function blocks(t,o){
+  const rods=[...Array(t)].map((_,i)=>`<rect x="${8+i*16}" y="8" width="12" height="100" rx="3" fill="#7d55d6"/>`+[...Array(9)].map((_,j)=>`<line x1="${8+i*16}" x2="${20+i*16}" y1="${18+j*10}" y2="${18+j*10}" stroke="#efe9ff"/>`).join('')).join('');
+  const x0=24+t*16;
+  const units=[...Array(o)].map((_,i)=>`<rect x="${x0+(i%5)*15}" y="${8+Math.floor(i/5)*15}" width="12" height="12" rx="2" fill="${i<10?'#f5b82e':'#b79cf0'}"/>`).join('');
+  return `<svg viewBox="0 0 ${x0+250} 116" role="img" aria-label="십 모형 ${t}개와 낱개 ${o}개, 낱개 10개를 묶음">${rods}${units}<rect x="${x0-4}" y="4" width="79" height="34" rx="8" fill="none" stroke="#c98a00" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${x0+84}" y="27" font-size="13" fill="currentColor" font-family="Jua">10개 묶음 = 십 모형 1개</text></svg>`;
+}
+function makeTen(){
+  const rod=x=>`<rect x="${x}" y="8" width="12" height="100" rx="3" fill="#7d55d6"/>`+[...Array(9)].map((_,j)=>`<line x1="${x}" x2="${x+12}" y1="${18+j*10}" y2="${18+j*10}" stroke="#efe9ff"/>`).join('');
+  const stack=(x,n,gold)=>[...Array(n)].map((_,i)=>`<rect x="${x}" y="${8+i*10}" width="12" height="9" rx="2" fill="${gold&&i===n-1?'#f5b82e':'#b79cf0'}"/>`).join('');
+  return `<svg viewBox="0 0 300 140" role="img" aria-label="39에 26의 낱개 1개를 옮겨 40과 25를 만듦">
+   ${rod(8)}${rod(24)}${rod(40)}${stack(60,10,true)}
+   <rect x="54" y="4" width="24" height="108" rx="6" fill="none" stroke="#c98a00" stroke-width="2.5" stroke-dasharray="5 4"/>
+   ${rod(170)}${rod(186)}${stack(206,5)}
+   <rect x="206" y="58" width="12" height="9" rx="2" fill="none" stroke="#f5b82e" stroke-width="2" stroke-dasharray="3 2"/>
+   <path d="M204 63 C150 70 110 110 76 102" stroke="#c98a00" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c98a00"/></marker></defs>
+   <text x="44" y="132" text-anchor="middle" font-size="15" fill="currentColor" font-family="Jua">39+1=40</text>
+   <text x="196" y="132" text-anchor="middle" font-size="15" fill="currentColor" font-family="Jua">26−1=25</text></svg>`;
+}
+
+function vert(a,b){
+  const s=a+b,carry=(a%10+b%10)>=10;
+  const w=String(s).length;
+  const d=n=>String(n).padStart(w,' ').split('').map(x=>x===' '?'':x);
+  const A=d(a),B=d(b),S=d(s);
+  const cell=(x,cls)=>'<span'+(cls?' class="'+cls+'"':'')+'>'+x+'</span>';
+  return '<div class="vert" style="grid-template-columns:repeat('+(w+1)+',1.05em)" role="img" aria-label="세로셈 '+a+' 더하기 '+b+'는 '+s+(carry?', 일의 자리에서 1 받아올림':'')+'">'
+   +cell('')+(w>2?cell(''):'')+cell(carry?'1':'','carry')+cell('')
+   +cell('')+A.map(x=>cell(x)).join('')
+   +cell('+')+B.map(x=>cell(x)).join('')
+   +'<i class="bar"></i>'
+   +cell('')+S.map(x=>cell(x,'sum')).join('')+'</div>';
+}
+function splitPic(){
+  const L='stroke="#c2399a" stroke-width="2" fill="none" stroke-linejoin="round"';
+  const T=(x,y,t,col)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="24" font-family="Jua, Gowun Dodum, sans-serif" fill="${col||'currentColor'}">${t}</text>`;
+  const G='var(--ok)';
+  return `<svg class="splitpic" viewBox="0 0 220 200" role="img" aria-label="39+26에서 26을 1과 25로 가르고, 39와 1을 모아 40, 40과 25를 모아 65">
+   ${T(30,28,'39',G)}${T(64,28,'+',G)}${T(98,28,'26',G)}${T(140,28,'=',G)}${T(182,28,'65',G)}
+   <path d="M98 34 L80 58 M98 34 L116 58" ${L}/>
+   ${T(78,80,'1')}${T(118,80,'25')}
+   <path d="M30 36 V104 H78 V88" ${L}/>
+   <path d="M54 104 V112" ${L}/>
+   ${T(54,134,'40')}
+   <path d="M54 140 V156 H118 V88" ${L}/>
+   <path d="M86 156 V162" ${L}/>
+   ${T(86,186,'65')}
+   <path d="M86 192 V198 H182 V36" ${L}/>
+  </svg>`;
+}
+function showAnswer(c){
+  problem.hidden=false;
+  const body=c.show==='v'?vert(c.va[0],c.va[1]):c.show==='split'?splitPic():'<span class="eq" style="color:var(--ok)">'+c.answer+'</span>';
+  problem.dataset.show=c.show||'';problem.innerHTML='<small>'+c.prompt+'</small>'+body;
+}
+function intro(){
+  ci=0;stars=[];$('track').hidden=true;problem.hidden=true;$('tab').textContent='사건 파일';
+  say('안녕! 나는 수학 천재 AI <b>엉뚱이</b>야. 오늘 사건 파일이 3개나 들어왔어. 내 풀이가 맞는지 틀렸는지, 네가 판정해 줄래?','smug');
+  render(`<p class="ask">오늘의 사건</p><div class="mission">
+   ${CASES.map((c,i)=>`<div><span class="num">${i+1}</span><span><b>${c.title}</b></span></div>`).join('')}</div>
+   <div class="choices"><button class="btn main" data-v="go">탐정 출동!</button></div>
+   <p class="note">© 수학마법사 · 교육용 시제품<br>엉뚱이 AI는 실제 AI가 아니라, 아이들이 자주 하는 실수를 따라 하도록 만든 연습용 캐릭터예요. 화면을 누르기만 하면 되고, 이름이나 연락처를 입력할 필요가 없으며, 게임의 답변 기록을 별도로 저장하지 않아요.</p>`);
+  on('button',()=>verdict());
+}
+function verdict(){
+  const c=CASES[ci];miss=0;used=[];track(1);
+  $('tab').textContent='사건 #'+(ci+1)+' · '+c.title;
+  prob(c,c.math);
+  const speech=c.parts?c.parts.map(p=>p.t).join(' '):c.speech;
+  say(speech+(ci===0?' 어때, 쉽지?':''),'smug');
+  render(`<p class="ask">엉뚱이 AI의 답과 풀이는 어떤가요?</p><div class="choices">${VERD.map(v=>`<button class="btn" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>`);
+  on('button',(v,b)=>{
+    if(v===c.verdict){say(c.verdictOk,c.verdict==='right'?'happy':'oops');go(c.verdict==='right'?'증거 찾으러 가기':'단서 찾으러 가기',clue)}
+    else{miss++;b.classList.add('used');say(c.hint[v],'think')}
+  });
+}
+function clue(){
+  const c=CASES[ci];track(2);
+  const list=c.parts||c.proof;
+  render(`<p class="ask">${c.clueQ}</p><p class="sub">${c.parts?'엉뚱이가 한 말을 조각조각 나눠 놓았어요.':'틀린 카드를 골라도 괜찮아요. 엉뚱이가 되물어요.'}</p><div class="choices">${list.map((p,i)=>`<button class="btn ${c.parts?'part':''}" data-v="${i}">${c.parts?'“'+p.t+'”':p.t}</button>`).join('')}</div>`);
+  on('button',(v,b)=>{
+    const p=list[+v];
+    if(c.parts){
+      if(p.bad){b.classList.add('hit');say(p.fb,'oops');go('엉뚱이에게 가르쳐 주기',teach)}
+      else{miss++;b.classList.add('used');say(p.fb,'think')}
+    }else{
+      if(p.ok){say(c.learned,'happy');solved()}
+      else{miss++;b.classList.add('used');say(p.back,'think')}
+    }
+  });
+}
+function teach(){
+  const c=CASES[ci];track(3);
+  render(`<p class="ask">엉뚱이에게 줄 설명 카드를 고르세요.</p>${c.teach.some(t=>t.id==='est')?'<p class="sub"><span class="jua" style="color:#c98a00">어림</span> 카드는 계산하지 않고도 틀린 답을 잡아내는 탐정의 기술이에요.</p>':''}<div class="choices">${c.teach.map(t=>`<button class="btn ${used.includes(t.id)?'used':''}" data-v="${t.id}"><span class="k ${t.id==='est'?'est':''}">${t.k}</span>${t.t}</button>`).join('')}</div>`);
+  on('button',v=>{
+    const t=c.teach.find(x=>x.id===v);
+    if(v==='ok'){say(c.learned,'happy');return solved()}
+    used.push(v);if(v!=='est')miss++;
+    say(t.back,v==='est'?'oops':'think');teach();
+  });
+}
+function solved(){
+  const c=CASES[ci];showAnswer(c);
+  render(`${c.pic?'<div class="pic">'+c.pic()+'</div>':''}${c.fix?'<div class="fix">'+c.fix+'</div>':''}<div class="choices"><button class="btn main" data-v="go">사건 해결!</button></div>`);
+  on('button',done);
+}
+function transfer(){
+  const c=CASES[ci],t=c.tr;track(4);
+  prob(null,t.math);problem.querySelector('small').textContent=t.label;
+  say(t.say,'smug');
+  render(`<p class="ask">${t.ask}</p><p class="sub">${t.sub}</p><div class="choices">${t.opts.map((o,i)=>`<button class="btn" data-v="${i}">${o.t}</button>`).join('')}</div>`);
+  on('button',(v,b)=>{
+    const o=t.opts[+v];
+    if(o.ok){b.classList.add('hit');say(t.win,'happy');prob(null,t.answer,'var(--ok)');problem.querySelector('small').textContent=t.label;go('사건 해결!',done)}
+    else{miss++;b.classList.add('used');say(o.back,'think')}
+  });
+}
+function done(){
+  const c=CASES[ci],s=miss===0?3:miss<=2?2:1;stars[ci]=s;track(4);
+  problem.querySelector('.stamp')?.remove();problem.insertAdjacentHTML('beforeend','<span class="stamp" aria-label="해결 도장">해결</span>');
+  const card=document.querySelector('.card');card.classList.remove('thud');void card.offsetWidth;card.classList.add('thud');
+  say(ci===2?'오늘 사건 끝! 덕분에 나 조금 덜 엉뚱해졌어.':'다음 사건도 부탁해, 탐정님!','happy');
+  render(`<div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#f5b82e"/><circle cx="32" cy="32" r="21" fill="#7d55d6"/><path d="M32 16l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L32 39.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#fff"/></svg>
+   <div><b>사건 #${ci+1} 해결!</b>${starRow(s)} ${miss?`다시 고른 횟수 ${miss}번. 끝까지 따져 보고 해결했어요!`:'한 번도 틀리지 않고 해결했어요!'}</div></div>
+   <div class="choices"><button class="btn main" data-v="go">${ci<CASES.length-1?'다음 사건 열기':'탐정 수료증 받기'}</button></div>`);
+  on('button',()=>{if(ci<CASES.length-1){ci++;verdict()}else finish()});
+}
+function finish(){
+  const total=stars.reduce((a,b)=>a+b,0);
+  $('track').hidden=true;problem.hidden=true;$('tab').textContent='수료';
+  say('선생님, 오늘 정말 고마워! 맞을 땐 인정해 주고, 틀릴 땐 이유까지 알려 줬어. 다음에 또 사건 파일 들고 올게!','happy');
+  render(`<div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#7d55d6"/><path d="M20 26 L32 12 L44 26 L44 46 L20 46 Z" fill="#f5b82e"/><circle cx="32" cy="33" r="6" fill="#7d55d6"/></svg>
+   <div><b>엉뚱이 AI 탐정 수료!</b>사건 3개 해결 · 별 ${total}개 / 9개</div></div>
+   <div class="choices"><button class="btn main" data-v="go">처음부터 다시 하기</button></div>
+   <div class="parent"><b>부모님께</b> · 세 사건은 각각 다른 힘을 기릅니다.
+   <ul><li><b>사라진 받아올림</b> — 47+38=715는 자리별로 계산한 결과를 자릿값에 맞게 나타내지 않고 그대로 이어 쓴 오류예요. 일의 자리에서 10개가 만들어지면 십의 자리 1개로 바꾸어야 한다는 원리를 함께 확인해 보세요.</li>
+   <li><b>정답인데 수상해</b> — 답이 맞아도 풀이가 틀릴 수 있어요. 아이가 답만 보지 않고 과정을 설명할 수 있는지 살펴보세요.</li>
+   <li><b>억울한 엉뚱이</b> — 좋은 검증은 무조건 의심하는 게 아니라 근거를 찾는 거예요. 39+26=39+1+25처럼 수를 자유롭게 가르기와 모으기를 하여 덧셈을 할 수 있는지 알아보는 연습이에요.</li></ul>
+   별 개수는 게임 기록일 뿐 실력 진단이 아니에요. 받아올림이 있는 덧셈을 더 연습하려면 <a href="https://smartstore.naver.com/wizbymath/products/13886235310">수학마법사 연산 클리닉 2학년 A-1권 덧셈과 뺄셈</a>을 참고해 주세요. 다른 학년·단원은 <a href="https://smartstore.naver.com/wizbymath">수학마법사 스토어</a>에서 볼 수 있어요.</div>`);
+  on('button',intro);
+}
+intro();
+}
+</script>
+</body>
+</html>
